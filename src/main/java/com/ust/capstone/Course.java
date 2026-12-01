@@ -1,0 +1,96 @@
+package com.ust.capstone;
+
+/**
+ * A course in the catalogue. One object is one row of the courses table (see schema.sql).
+ *
+ * CP1: turn this class into a JPA entity and add the validation rules given in the task.
+ * Keep the field names. They are the JSON names used by the API.
+ */
+public class Course {
+
+    private Long id;
+    private String code;
+    private String title;
+    private String category;
+    private long feeCents;      // course fee in whole cents
+    private int seats;          // seats available in total
+    private int enrolled;       // seats already taken
+    private boolean active;     // false when the course is not offered at present
+
+    public Course() {
+    }
+
+    public Course(String code, String title, String category, long feeCents, int seats, int enrolled, boolean active) {
+        this.code = code;
+        this.title = title;
+        this.category = category;
+        this.feeCents = feeCents;
+        this.seats = seats;
+        this.enrolled = enrolled;
+        this.active = active;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getCode() {
+        return code;
+    }
+
+    public void setCode(String code) {
+        this.code = code;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public String getCategory() {
+        return category;
+    }
+
+    public void setCategory(String category) {
+        this.category = category;
+    }
+
+    public long getFeeCents() {
+        return feeCents;
+    }
+
+    public void setFeeCents(long feeCents) {
+        this.feeCents = feeCents;
+    }
+
+    public int getSeats() {
+        return seats;
+    }
+
+    public void setSeats(int seats) {
+        this.seats = seats;
+    }
+
+    public int getEnrolled() {
+        return enrolled;
+    }
+
+    public void setEnrolled(int enrolled) {
+        this.enrolled = enrolled;
+    }
+
+    public boolean isActive() {
+        return active;
+    }
+
+    public void setActive(boolean active) {
+        this.active = active;
+    }
+}
