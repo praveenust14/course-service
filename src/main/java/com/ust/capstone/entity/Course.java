@@ -1,4 +1,7 @@
-package com.ust.capstone;
+package com.ust.capstone.entity;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
 
 /**
  * A course in the catalogue. One object is one row of the courses table (see schema.sql).
@@ -6,8 +9,10 @@ package com.ust.capstone;
  * CP1: turn this class into a JPA entity and add the validation rules given in the task.
  * Keep the field names. They are the JSON names used by the API.
  */
+@Entity
 public class Course {
 
+    @Id
     private Long id;
     private String code;
     private String title;
