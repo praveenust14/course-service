@@ -1,7 +1,10 @@
 package com.ust.capstone.entity;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
 /**
  * A course in the catalogue. One object is one row of the courses table (see schema.sql).
@@ -10,9 +13,11 @@ import jakarta.persistence.Id;
  * Keep the field names. They are the JSON names used by the API.
  */
 @Entity
+@Table(name = "courses")
 public class Course {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String code;
     private String title;

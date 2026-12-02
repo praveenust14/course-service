@@ -19,7 +19,7 @@ public class CourseController {
     }
 
     @PostMapping
-    public ResponseEntity<Course> saveCourse(Course course){
+    public ResponseEntity<Course> saveCourse(@RequestBody Course course){
         Course created = courseService.createCourse(course);
         return new ResponseEntity<>(created, HttpStatus.CREATED) ;
     }
