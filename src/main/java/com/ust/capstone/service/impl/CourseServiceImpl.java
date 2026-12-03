@@ -58,6 +58,8 @@ public class CourseServiceImpl implements CourseService {
 
     @Override
     public long calcRevenueCents(String category) {
-        return 0;
+        return courseRepository.findByCategoryAndActiveTrue(category).stream()
+                .mapToLong(course -> course.getFeeCents() * course.getEnrolled())
+                .sum();
     }
 }

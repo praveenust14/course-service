@@ -5,6 +5,9 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.PositiveOrZero;
 
 /**
  * A course in the catalogue. One object is one row of the courses table (see schema.sql).
@@ -19,12 +22,25 @@ public class Course {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @NotBlank(message = "code is required")
     private String code;
+
+    @NotBlank(message = "title is required")
     private String title;
+
+    @NotBlank(message = "category is required")
     private String category;
+
+    @PositiveOrZero(message = "feeCents must be 0 or greater")
     private long feeCents;      // course fee in whole cents
+
+    @Positive(message = "seats must be greater than 0")
     private int seats;          // seats available in total
+
+    @PositiveOrZero(message = "enrolled must be 0 or greater")
     private int enrolled;       // seats already taken
+
     private boolean active;     // false when the course is not offered at present
 
     public Course() {

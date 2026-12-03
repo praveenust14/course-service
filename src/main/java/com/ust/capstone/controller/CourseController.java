@@ -3,6 +3,7 @@ package com.ust.capstone.controller;
 import com.ust.capstone.entity.Course;
 import com.ust.capstone.service.CourseService;
 import com.ust.capstone.service.impl.CourseServiceImpl;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -19,7 +20,7 @@ public class CourseController {
     }
 
     @PostMapping
-    public ResponseEntity<Course> saveCourse(@RequestBody Course course){
+    public ResponseEntity<Course> saveCourse(@Valid @RequestBody Course course){
         Course created = courseService.createCourse(course);
         return new ResponseEntity<>(created, HttpStatus.CREATED) ;
     }
@@ -36,7 +37,7 @@ public class CourseController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Course> updateCourse(@PathVariable Long id, @RequestBody Course course){
+    public ResponseEntity<Course> updateCourse(@PathVariable Long id, @Valid @RequestBody Course course){
         return ResponseEntity.ok(courseService.updateCourse(id, course));
     }
 
@@ -44,6 +45,11 @@ public class CourseController {
     public ResponseEntity<Course> deleteCourse(@PathVariable Long id){
         courseService.deleteCourse(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/revenue/{category}")
+    public ResponseEntity<Long> getCourse(@PathVariable String category){
+        return ResponseEntity.ok(courseService.calcRevenueCents(category));
     }
 
 }
